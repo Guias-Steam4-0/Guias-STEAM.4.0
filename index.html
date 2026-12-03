@@ -116,8 +116,8 @@ footer p{margin:6px 0;max-width:90ch}
 <header class="band hero">
   <div class="wrap">
     <h1>Conecta la impresora 3D Bambu Lab P1S a la red del centro</h1>
-    <p class="lead">Para las impresoras 3D de la dotación <b>Código Escuela 4.0</b> (kits de Primaria y Secundaria). La impresora va en <b>Andared_IoT</b>, no en Andared_Corporativo. Cinco pasos, un solucionador de problemas y el correo para CAUCE ya redactado.</p>
-    <div class="chips"><span class="chip">Perfil de coordinación o dirección en Séneca</span><span class="chip">Móvil con Bambu Handy y Bluetooth</span><span class="chip">Cuenta Bambu Lab del centro</span><span class="chip">Unos 20 minutos</span></div>
+    <p class="lead">Para las impresoras 3D de la dotación <b>Código Escuela 4.0</b> (kits de Primaria y Secundaria). La impresora va en <b>Andared_IoT</b>, no en Andared_Corporativo, y no necesita contraseña. Cinco pasos, un solucionador de problemas y el correo para CAUCE ya redactado.</p>
+    <div class="chips"><span class="chip">Perfil de dirección o coordinación en Séneca</span><span class="chip">Móvil con Bambu Handy y Bluetooth</span><span class="chip">Una red wifi temporal</span><span class="chip">Cuenta Bambu Lab del centro</span><span class="chip">Unos 20 minutos</span></div>
     <div class="map" role="img" aria-label="Esquema: los ordenadores en Andared_Corporativo y la impresora en Andared_IoT se comunican a través de la nube de Bambu Lab, no directamente.">
       <svg viewBox="0 0 560 360" aria-hidden="true">
         <defs>
@@ -162,11 +162,11 @@ footer p{margin:6px 0;max-width:90ch}
         </g>
         <g transform="translate(466 150)"><circle r="20" fill="#ff6a2b"/><circle r="7" fill="#1e2522"/></g>
         <rect x="350" y="312" width="196" height="36" rx="18" fill="#fff"/>
-        <text x="448" y="336" text-anchor="middle" font-size="16" font-weight="700" style="fill:#075c2e">Andared_IoT · 2,4 GHz</text>
+        <text x="448" y="336" text-anchor="middle" font-size="16" font-weight="700" style="fill:#075c2e">Andared_IoT</text>
       </svg>
       <div class="legend">
         <div><b>Ordenadores del centro</b> en Andared_Corporativo, que pide usuario y contraseña (IdEA o usuarios genéricos de Séneca). La impresora no admite ese tipo de acceso.</div>
-        <div><b>Impresora P1S</b> en Andared_IoT, la red para dispositivos sin usuario: se autoriza por su dirección MAC y solo funciona en la banda de <b>2,4 GHz</b>.</div>
+        <div><b>Impresora P1S</b> en Andared_IoT, la red para dispositivos sin usuario: se autoriza por su dirección MAC, sin contraseña.</div>
       </div>
     </div>
   </div>
@@ -180,11 +180,11 @@ footer p{margin:6px 0;max-width:90ch}
 <section class="band" id="pasos">
   <div class="wrap">
     <div class="head">
-      <div><h2>Antes de empezar</h2><p>Tres cosas que conviene tener resueltas. Ahorran casi todos los atascos.</p></div>
+      <div><h2>Antes de empezar</h2><p>Dos cosas que conviene tener resueltas antes de ir al aula.</p></div>
     </div>
     <div class="pre">
-      <div><b>Una cuenta Bambu Lab del centro</b>Créala con un correo del centro, no con uno personal. La guardan la coordinación STEAM 4.0 y la dirección, y es la que usará todo el profesorado en Bambu Studio. Cada impresora solo se vincula a una cuenta.</div>
-      <div><b>La contraseña de Andared_IoT</b>La facilita CAUCE. Pídela con antelación si no la tenéis: es lo que más retrasa el proceso.</div>
+      <div><b>Una cuenta Bambu Lab del centro</b>Créala con un correo del centro, no con uno personal. Es la que usará todo el profesorado en Bambu Studio. Cada impresora solo se vincula a una cuenta.</div>
+      <div><b>Una red wifi temporal</b>La zona wifi de un segundo móvil con datos (lo más fácil) o cualquier otra red wifi normal que no sea Andared_Corporativo. Solo se usa para que la impresora muestre su MAC; después se olvida esa red.</div>
     </div>
 
     <div class="head">
@@ -217,13 +217,13 @@ footer p{margin:6px 0;max-width:90ch}
   <div class="wrap cols">
     <div>
       <h2>Cómo enviar trabajos desde el aula</h2>
-      <p>Ordenador e impresora están en redes distintas, así que el modo LAN no funciona. Se imprime en <b>modo nube</b>:</p>
+      <p>La impresora está en Andared_IoT y el ordenador o el móvil en otra red, así que el modo LAN no funciona. Se imprime en <b>modo nube</b>, desde cualquier red, siempre con la <b>misma cuenta</b> que tiene la impresora:</p>
       <ol>
         <li>Abre <b>Bambu Studio</b> en el ordenador.</li>
-        <li>Inicia sesión con la <b>cuenta del centro</b>, la misma con la que vinculaste la impresora.</li>
+        <li>Inicia sesión con la <b>cuenta del centro</b>, la misma con la que vinculaste la impresora. También puedes enviar trabajos desde <b>Bambu Handy</b> en el móvil.</li>
         <li>Lamina el modelo y pulsa <b>Imprimir</b>: el trabajo viaja por los servidores de Bambu Lab hasta la impresora.</li>
       </ol>
-      <p>Si en el ordenador del aula no se puede instalar Bambu Studio, pide su instalación a CAUCE o usa el plan B.</p>
+      <p>Bambu Studio tiene versión para Linux, así que sirve para los equipos con <b>EducaAndOS</b> (también la hay para Windows y macOS). Si no aparece en el repositorio de EducaAndOS, consulta con CAUCE: quizá tengas que actualizar la versión de EducaAndOS. Mientras tanto, usa el plan B.</p>
     </div>
     <div>
       <h3>Plan B: tarjeta microSD</h3>
@@ -231,7 +231,7 @@ footer p{margin:6px 0;max-width:90ch}
         <svg viewBox="0 0 80 96" width="80" height="96" aria-hidden="true"><path d="M8 4 h44 l20 20 v66 a4 4 0 0 1 -4 4 h-60 a4 4 0 0 1 -4 -4 v-82 a4 4 0 0 1 4 -4z" fill="var(--g)"/><g fill="#f4c542"><rect x="16" y="10" width="6" height="18" rx="1"/><rect x="26" y="10" width="6" height="18" rx="1"/><rect x="36" y="10" width="6" height="18" rx="1"/><rect x="46" y="14" width="6" height="14" rx="1"/></g><rect x="14" y="50" width="52" height="30" rx="4" fill="#fff" opacity=".9"/><text x="40" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#075c2e">.3mf</text></svg>
         <p style="margin:0">Si la nube falla o la red está caída, exporta el archivo laminado desde Bambu Studio a la microSD e introdúcela en la impresora. Funciona siempre, sin red.</p>
       </div>
-      <div class="tip"><b>Importante:</b> registrar la MAC y conectar a Andared_IoT son imprescindibles. Si con eso no hay comunicación con Bambu Lab, el problema está en las restricciones de la red del centro: habla con CAUCE.</div>
+      <div class="tip"><b>Importante:</b> dar de alta la MAC y conectar a Andared_IoT son imprescindibles. Si con eso no hay comunicación con Bambu Lab, el problema está en las restricciones de la red del centro: habla con CAUCE.</div>
     </div>
   </div>
 </section>
@@ -250,9 +250,8 @@ footer p{margin:6px 0;max-width:90ch}
       <label class="f" for="g-mot">¿Qué necesitáis?</label>
       <select id="g-mot">
         <option value="nocloud">Conecta a Andared_IoT pero no a los servidores de Bambu Lab</option>
-        <option value="nowifi">MAC registrada, pero no conecta a Andared_IoT</option>
+        <option value="nowifi">Dada de alta en Séneca, pero no conecta a Andared_IoT</option>
         <option value="nossid">La impresora no ve la red Andared_IoT</option>
-        <option value="pass">Necesitamos la contraseña de Andared_IoT</option>
         <option value="noiot">No aparece «Dispositivos IoT» en Séneca</option>
       </select>
       <label class="f" for="g-firma">Firma</label><input type="text" id="g-firma" placeholder="Nombre y cargo en el centro">
@@ -297,17 +296,16 @@ const macRe=/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/;
 const normMac=v=>{const h=v.toUpperCase().replace(/[^0-9A-F]/g,'').slice(0,12);return h.length===12?h.match(/../g).join(':'):v.toUpperCase().trim()};
 
 const steps=[
- {t:'Anota la dirección MAC de la impresora',who:'En la pantalla de la impresora',b:`<ul><li>Entra en <b>Ajustes › WLAN</b>.</li><li>En muchas versiones del firmware de la serie P1 la MAC aparece ahí directamente. Es la MAC de la <b>wifi</b>, la que hay que registrar.</li></ul>
+ {t:'Conecta la impresora a una red temporal y anota la MAC',who:'Con tu móvil, junto a la impresora',b:`<ul><li>La MAC solo aparece en la impresora cuando ya está conectada a una red. Por eso primero hay que conectarla a una red cualquiera.</li><li>Prepara una <b>red wifi temporal</b>: la zona wifi de un segundo móvil con datos (lo más fácil) o cualquier otra red wifi normal que no sea Andared_Corporativo.</li><li>En tu móvil, activa el <b>Bluetooth</b> (y la ubicación, en algunos Android), abre <b>Bambu Handy</b> con la <b>cuenta del centro</b> y toca <b>Dispositivos › Vincular impresora</b>.</li><li>Escanea el <b>código QR</b> que muestra la pantalla de la impresora y toca <b>Confirmar para vincular</b>. Si el <b>PIN</b> de la impresora coincide con el del móvil, toca <b>Emparejar</b> en el móvil y <b>OK</b> en la impresora.</li><li>Elige esa red temporal, escribe su contraseña, ponle un nombre a la impresora y toca <b>Confirmar</b>.</li><li>Ya conectada, entra en <b>Ajustes › WLAN</b> en la pantalla de la impresora y anota la <b>MAC</b>.</li></ul>
   <label class="f" for="s-mac">Escríbela aquí para tenerla a mano</label><input type="text" id="s-mac" class="mac" placeholder="AA:BB:CC:DD:EE:FF" autocapitalize="characters" spellcheck="false"><div class="hint" id="s-machint">Seis pares de letras y números separados por dos puntos.</div>
-  <div class="tip">¿No aparece? Consulta con tu ATI antes de probar otros métodos. Cuidado con confundir el 0 con la O y el 8 con la B: la MAC solo lleva números y letras de la A a la F.</div>`},
- {t:'Registra la impresora en Séneca',who:'En Séneca, con perfil de coordinación o de dirección',b:`<div class="path"><span>Utilidades</span><em>›</em><span>Gestión WIFI</span><em>›</em><span>Dispositivos IoT</span></div>
-  <ul><li>Introduce la <b>MAC</b>, elige la <b>sede</b> donde está físicamente la impresora y pon un <b>nombre</b> reconocible.</li><li>Por ejemplo: «Impresora 3D Bambu P1S – Taller de Tecnología».</li><li>El alta es casi inmediata: Séneca muestra un mensaje confirmando que el dispositivo se ha activado.</li></ul>
-  <div class="tip">¿No tienes esta opción en Séneca? Pide a CAUCE el procedimiento de autorización.</div>`},
- {t:'Conéctala a Andared_IoT con Bambu Handy',who:'Con tu móvil, junto a la impresora',b:`<ul><li>Ten a mano la <b>contraseña de Andared_IoT</b>.</li><li>Activa el <b>Bluetooth</b> del móvil (y la ubicación, en algunos Android) y abre <b>Bambu Handy</b> con la <b>cuenta del centro</b>.</li><li>Añade la impresora, elige <b>Andared_IoT</b> e introduce la contraseña. La lista solo muestra redes de 2,4 GHz.</li><li>Al terminar, la impresora queda vinculada a la cuenta del centro.</li></ul>
-  <div class="tip">El móvil <b>no</b> tiene que estar en Andared_IoT: la app pasa los datos de la red a la impresora por Bluetooth. Si el Bluetooth no funciona, mira «Bambu Handy no encuentra la impresora» en <a href="#problemas">¿Algo no funciona?</a>.</div>`},
- {t:'Comprueba que llega a Internet y a Bambu Lab',who:'En Bambu Handy y en la impresora',b:`<ul><li>La vinculación debe terminar sin errores y la impresora debe aparecer <b>en línea</b> en la app.</li><li>Abre Bambu Studio con la cuenta del centro: la impresora debe salir en la pestaña <b>Dispositivo</b>.</li></ul>
-  <div class="tip">¿Error de vinculación o «sin Internet»? Ve a <a href="#problemas">¿Algo no funciona?</a> o prepara el <a href="#cauce">correo para CAUCE</a> con los puertos.</div>`},
- {t:'Haz una impresión de prueba desde un ordenador del centro',who:'Bambu Studio, modo nube',b:`<ul><li>Envía una pieza pequeña (un llavero o un cubo de calibración) con la <b>cuenta del centro</b>.</li><li>El trabajo viaja por la nube de Bambu Lab, porque ordenador e impresora están en redes distintas.</li><li>Si funciona, ya podéis compartir esta guía y la cuenta con el profesorado.</li></ul>
+  <div class="tip">Cuidado con confundir el 0 con la O y el 8 con la B: la MAC solo lleva números y letras de la A a la F.</div>`},
+ {t:'Olvida la red temporal',who:'En la pantalla de la impresora',b:`<ul><li>En <b>Ajustes › WLAN</b>, elige <b>Olvidar red</b>.</li><li>La impresora sigue vinculada a la cuenta del centro; solo se desconecta de la red temporal.</li></ul>`},
+ {t:'Da de alta la impresora en Séneca',who:'En Séneca, con perfil de dirección o de coordinación de programa educativo',b:`<div class="path"><span>Utilidades</span><em>›</em><span>Gestión WIFI</span><em>›</em><span>Dispositivos IoT</span><em>›</em><span>Crear nueva</span></div>
+  <ul><li>Introduce la <b>MAC</b>, elige la <b>sede</b> y pon un <b>nombre</b> reconocible, por ejemplo «Impresora 3D Bambu P1S – Taller de Tecnología». Pulsa <b>Aceptar</b>.</li><li>No hay que crear ninguna contraseña.</li><li>La impresora aparece al momento <b>en verde</b> en el listado de dispositivos IoT. Con esto has terminado en Séneca.</li></ul>
+  <div class="tip">¿No tienes esta opción en Séneca? Revisa el perfil con el que has entrado o pide a CAUCE el procedimiento.</div>`},
+ {t:'Conéctala a Andared_IoT',who:'Con tu móvil, junto a la impresora',b:`<ul><li>Repite la configuración con el <b>código QR</b> desde Bambu Handy, como en el paso 1.</li><li>Esta vez elige la red <b>Andared_IoT</b>, que se ve en la lista de redes del centro.</li><li><b>No pide contraseña</b>: la impresora entra porque su MAC ya está dada de alta.</li><li>En <b>Ajustes › WLAN</b>, comprueba que <b>Modo solo LAN</b> está en <b>OFF</b>. Si está en ON, la impresora no usa la nube y no podrás enviarle trabajos.</li></ul>
+  <div class="tip">Si se queda pensando y no termina de conectar, <b>apaga y enciende la impresora</b>. Normalmente basta con eso.</div>`},
+ {t:'Envía una impresión de prueba',who:'Desde Bambu Studio o Bambu Handy',b:`<ul><li>Abre <b>Bambu Studio</b> en un ordenador del centro o <b>Bambu Handy</b> en el móvil, con la <b>misma cuenta</b> que tiene la impresora.</li><li>Envía una pieza pequeña (un llavero o un cubo de calibración). Llega a la impresora a través de la nube de Bambu Lab, aunque el ordenador o el móvil estén en otra red.</li><li>Si funciona, ya podéis compartir esta guía y la cuenta con el profesorado.</li></ul>
   <div class="tip">Plan B: guarda el archivo en una <b>microSD</b> y métela en la impresora. <a href="#imprimir">Más detalles</a></div>`}
 ];
 const N=steps.length;
@@ -324,16 +322,15 @@ box.addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)re
 paint();
 
 const tree=[
- {q:'Conecta a Andared_IoT, pero falla la vinculación o dice «sin Internet»',h:'La red del centro probablemente bloquea algún puerto',s:['Confirma que el resto del procedimiento está bien: MAC registrada y conexión a Andared_IoT.','Mira si la hora de la impresora es correcta. Si no se pone en hora (NTP, puerto 123), no puede conectar con la nube.','Contacta con CAUCE para que revise las restricciones de la red. El correo ya redactado incluye puertos y dominios.'],m:'nocloud'},
- {q:'La red Andared_IoT no aparece en la lista',h:'Revisa la cobertura y el alta en Séneca',s:['Acércate a un punto de acceso del centro y vuelve a buscar.','Comprueba que Séneca confirmó el alta de la MAC.','Si sigue sin aparecer, avisa a CAUCE.'],m:'nossid'},
- {q:'Tengo la contraseña, pero no se conecta a Andared_IoT',h:'Revisa el registro de la MAC',s:['Compara carácter a carácter la MAC registrada en Séneca con la de Ajustes › WLAN.','Comprueba que elegiste la sede donde está físicamente la impresora.','Comprueba que Séneca mostró el mensaje confirmando el alta.','Si todo coincide y sigue sin conectar, avisa a CAUCE.'],m:'nowifi'},
- {q:'No sé la contraseña de Andared_IoT',h:'La facilita CAUCE',s:['Solicítala a través de CAUCE indicando el centro y la sede.','Mientras tanto puedes adelantar los pasos 1 y 2.'],m:'pass'},
- {q:'No encuentro «Dispositivos IoT» en Séneca',h:'Comprueba el perfil',s:['Entra en Séneca con un perfil de coordinación (por ejemplo, STEAM 4.0) o de dirección, no con el de profesorado.','Ruta: Utilidades › Gestión WIFI › Dispositivos IoT.','Si con esos perfiles no aparece, CAUCE te indicará cómo autorizar el dispositivo.'],m:'noiot'},
- {q:'Bambu Handy no encuentra la impresora',h:'Problema de emparejamiento por Bluetooth',s:['Concede a la app los permisos de Bluetooth y, en algunos Android, también el de ubicación.','Desconecta otros dispositivos Bluetooth del móvil y olvida «BBLPrinter» en los ajustes de Bluetooth si ya aparecía.','Apaga la impresora 20 segundos, enciéndela y vuelve a empezar. Si sigue igual, prueba con otro móvil.','Alternativa sin móvil: la wifi puede configurarse con un archivo en la microSD (consulta a tu ATI) y la cuenta se vincula desde Bambu Studio con el código PIN que muestra la impresora.']},
- {q:'Bambu Studio no ve la impresora en modo LAN',h:'Es normal en esta red',s:['El ordenador está en Andared_Corporativo y la impresora en Andared_IoT: son redes distintas.','Usa el modo nube: inicia sesión en Bambu Studio con la cuenta del centro.','Si la nube falla, usa la tarjeta microSD.']},
+ {q:'Elijo Andared_IoT, pero se queda pensando o no conecta',h:'Reinicia y revisa el alta',s:['Apaga y enciende la impresora y vuelve a intentarlo. Suele bastar.','Comprueba que la impresora aparece en verde en Séneca (Utilidades › Gestión WIFI › Dispositivos IoT).','Compara carácter a carácter la MAC dada de alta con la de Ajustes › WLAN, y revisa que la sede es la correcta.','Si todo coincide y sigue sin conectar, avisa a CAUCE.'],m:'nowifi'},
+ {q:'Conecta a Andared_IoT, pero falla la vinculación o dice «sin Internet»',h:'La red del centro probablemente bloquea algún puerto',s:['Comprueba en Ajustes › WLAN que Modo solo LAN está en OFF.','Apaga y enciende la impresora y vuelve a probar.','Mira si la hora de la impresora es correcta. Si no se pone en hora (NTP, puerto 123), no puede conectar con la nube.','Contacta con CAUCE para que revise las restricciones de la red. El correo ya redactado incluye puertos y dominios.'],m:'nocloud'},
+ {q:'No encuentro la MAC en la impresora',h:'Solo aparece con la impresora conectada a una red',s:['Conecta antes la impresora a una red temporal: la zona wifi de un segundo móvil o cualquier wifi que no sea Andared_Corporativo (paso 1).','Después mira en Ajustes › WLAN: ahí aparece la MAC.','Cuando la tengas, olvida esa red (paso 2).']},
+ {q:'La red Andared_IoT no aparece en la lista',h:'Revisa la cobertura',s:['Acércate a un punto de acceso del centro y vuelve a buscar.','Si sigue sin aparecer, avisa a CAUCE.'],m:'nossid'},
+ {q:'No encuentro «Dispositivos IoT» en Séneca',h:'Comprueba el perfil',s:['Entra en Séneca con perfil de dirección o de coordinación de programa educativo, no con el de profesorado.','Ruta: Utilidades › Gestión WIFI › Dispositivos IoT › Crear nueva.','Si con esos perfiles no aparece, CAUCE te indicará cómo dar de alta el dispositivo.'],m:'noiot'},
+ {q:'Bambu Handy no encuentra la impresora',h:'Problema de emparejamiento por Bluetooth',s:['Concede a la app los permisos de Bluetooth y, en algunos Android, también el de ubicación.','Desconecta otros dispositivos Bluetooth del móvil y olvida «BBLPrinter» en los ajustes de Bluetooth si ya aparecía.','Apaga la impresora 20 segundos, enciéndela y vuelve a empezar. Si sigue igual, prueba con otro móvil.']},
+ {q:'No veo la impresora en Bambu Studio o Bambu Handy',h:'Usa la misma cuenta que la impresora',s:['La impresora solo aparece si inicias sesión con la misma cuenta con la que se vinculó (la del centro).','No hace falta estar en la misma red: los trabajos van por la nube de Bambu Lab.','El modo LAN no sirve aquí, porque el ordenador no está en Andared_IoT.']},
  {q:'Necesito imprimir ya y la nube no responde',h:'Usa la tarjeta microSD',s:['En Bambu Studio, lamina el modelo y exporta el archivo a la microSD.','Introduce la tarjeta en la impresora y lanza la impresión desde su pantalla.']},
- {q:'La impresora está vinculada a una cuenta personal',h:'Pásala a la cuenta del centro',s:['Desde la cuenta personal, desvincula la impresora en Bambu Handy o Bambu Studio.','Vuelve a vincularla con la cuenta del centro, como en el paso 3.','Así no depende de una persona concreta si cambia el profesorado.']},
- {q:'No encuentro la MAC en la impresora',h:'Hay otras formas de obtenerla',s:['Revisa Ajustes › WLAN: en muchas versiones del firmware aparece ahí.','Si no aparece, consulta con tu ATI, que te indicará otro método.']}
+ {q:'La impresora está vinculada a una cuenta personal',h:'Pásala a la cuenta del centro',s:['Desde la cuenta personal, desvincula la impresora en Bambu Handy o Bambu Studio.','Vuelve a vincularla con la cuenta del centro con el código QR.','Así no depende de una persona concreta si cambia el profesorado.']}
 ];
 let cur=S.get('q',0);if(!tree[cur])cur=0;
 const opts=document.getElementById('opts'),ans=document.getElementById('ans');
@@ -362,10 +359,9 @@ smac.value=gmac.value;
 const save=()=>{const o={};fields.forEach(f=>o[f]=$(f).value);S.set('form',o)};
 const txt={
  nocloud:'La impresora ya está registrada en Séneca y conectada a Andared_IoT, pero no consigue comunicarse con los servidores de Bambu Lab (falla la vinculación o indica que no tiene acceso a Internet). ¿Podéis comprobar si existe alguna restricción de red que lo impida?',
- nowifi:'Hemos registrado la MAC en Séneca (Utilidades > Gestión WIFI > Dispositivos IoT), pero la impresora no consigue conectarse a Andared_IoT. ¿Podéis comprobar que el registro está activo?',
+ nowifi:'Hemos dado de alta la MAC en Séneca (Utilidades > Gestión WIFI > Dispositivos IoT) y aparece en verde en el listado, pero la impresora no consigue conectarse a Andared_IoT, incluso después de reiniciarla. ¿Podéis revisarlo?',
  nossid:'La impresora no detecta la red Andared_IoT en la ubicación donde está instalada. ¿Podéis revisarlo?',
- pass:'Necesitamos la contraseña de la red Andared_IoT del centro para configurar la conexión de la impresora.',
- noiot:'Con el perfil de coordinación no tenemos disponible la opción Utilidades > Gestión WIFI > Dispositivos IoT en Séneca. ¿Podéis indicarnos el procedimiento para autorizar el dispositivo?'
+ noiot:'Con el perfil de dirección o de coordinación de programa educativo no tenemos disponible la opción Utilidades > Gestión WIFI > Dispositivos IoT en Séneca. ¿Podéis indicarnos el procedimiento para dar de alta el dispositivo?'
 };
 const gen=()=>{
   const v=f=>$(f).value.trim();
