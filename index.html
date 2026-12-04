@@ -91,6 +91,17 @@ input[type=text]:focus,select:focus,textarea:focus,button:focus-visible,a:focus-
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
 textarea{min-height:440px;font:14px/1.5 var(--f-mono);resize:vertical}
 .msg{font-size:14px;margin-left:10px;color:var(--ok)}
+.sds{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--soft)}
+.sds-step{display:flex;gap:10px;align-items:baseline;margin:16px 0 4px;font-weight:500}
+.sds-step:first-child{margin-top:0}
+.sds-step>span:first-child{flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:inline-grid;place-items:center;font:700 14px var(--f-display)}
+.sds textarea{min-height:300px}
+.sds .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sds .row input{flex:1 1 14em}
+.btn.sm{margin-top:6px;padding:10px 14px;font-size:15px}
+.aux{margin:6px 0 0;padding-left:20px}
+.aux li{margin:4px 0}
+p.hint{margin-top:12px}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -116,8 +127,8 @@ footer p{margin:6px 0;max-width:90ch}
 <header class="band hero">
   <div class="wrap">
     <h1>Conecta la impresora 3D Bambu Lab P1S a la red del centro</h1>
-    <p class="lead">Para las impresoras 3D de la dotación <b>Código Escuela 4.0</b> (kits de Primaria y Secundaria). La impresora va en <b>Andared_IoT</b>, no en Andared_Corporativo, y no necesita contraseña. Cinco pasos, un solucionador de problemas y el correo para CAUCE ya redactado.</p>
-    <div class="chips"><span class="chip">Perfil de dirección o coordinación en Séneca</span><span class="chip">Móvil con Bambu Handy y Bluetooth</span><span class="chip">Una red wifi temporal</span><span class="chip">Cuenta Bambu Lab del centro</span><span class="chip">Unos 20 minutos</span></div>
+    <p class="lead">Para las impresoras 3D de la dotación <b>Código Escuela 4.0</b> (kits de Primaria y Secundaria). La impresora va en <b>Andared_IoT</b>, no en Andared_Corporativo, y no necesita contraseña. Cinco pasos, un solucionador de problemas y la solicitud a CAUCE ya preparada.</p>
+    <div class="chips"><span class="chip">Perfil de dirección o coordinación en Séneca</span><span class="chip">Un móvil con datos y Bluetooth</span><span class="chip">Una red wifi temporal</span><span class="chip">Cuenta Bambu Lab del centro</span><span class="chip">Unos 20 minutos</span></div>
     <div class="map" role="img" aria-label="Esquema: los ordenadores en Andared_Corporativo y la impresora en Andared_IoT se comunican a través de la nube de Bambu Lab, no directamente.">
       <svg viewBox="0 0 560 360" aria-hidden="true">
         <defs>
@@ -173,7 +184,7 @@ footer p{margin:6px 0;max-width:90ch}
 </header>
 
 <nav class="scroll" aria-label="Secciones">
-  <div class="wrap"><a href="#pasos">Pasos</a><a href="#problemas">¿Algo falla?</a><a href="#aula">En el aula</a><a href="#imprimir">Cómo imprimir</a><a href="#cauce">Correo a CAUCE</a><a href="#puertos">Puertos</a></div>
+  <div class="wrap"><a href="#pasos">Pasos</a><a href="#problemas">¿Algo falla?</a><a href="#aula">En el aula</a><a href="#imprimir">Cómo imprimir</a><a href="#cauce">Solicitud a CAUCE</a><a href="#puertos">Puertos</a></div>
 </nav>
 
 <main>
@@ -183,8 +194,8 @@ footer p{margin:6px 0;max-width:90ch}
       <div><h2>Antes de empezar</h2><p>Dos cosas que conviene tener resueltas antes de ir al aula.</p></div>
     </div>
     <div class="pre">
-      <div><b>Una cuenta Bambu Lab del centro</b>Créala con un correo del centro, no con uno personal. Es la que usará todo el profesorado en Bambu Studio. Cada impresora solo se vincula a una cuenta.</div>
-      <div><b>Una red wifi temporal</b>La zona wifi de un segundo móvil con datos (lo más fácil) o cualquier otra red wifi normal que no sea Andared_Corporativo. Solo se usa para que la impresora muestre su MAC; después se olvida esa red.</div>
+      <div><b>Un correo del centro para la cuenta Bambu Lab</b>La cuenta se crea al instalar Bambu Handy (paso 1). Usa un correo del centro, no uno personal. Es la que usará todo el profesorado en Bambu Studio. La impresora solo puede estar vinculada a una cuenta a la vez, aunque se puede cambiar de cuenta cuando haga falta.</div>
+      <div><b>Una red wifi temporal</b>La zona wifi de tu propio móvil (compartir datos), que es lo más fácil, o cualquier otra red wifi normal que no sea Andared_Corporativo. Solo se usa para que la impresora muestre su MAC; después se olvida esa red.</div>
     </div>
 
     <div class="head">
@@ -223,7 +234,7 @@ footer p{margin:6px 0;max-width:90ch}
         <li>Inicia sesión con la <b>cuenta del centro</b>, la misma con la que vinculaste la impresora. También puedes enviar trabajos desde <b>Bambu Handy</b> en el móvil.</li>
         <li>Lamina el modelo y pulsa <b>Imprimir</b>: el trabajo viaja por los servidores de Bambu Lab hasta la impresora.</li>
       </ol>
-      <p>Bambu Studio tiene versión para Linux, así que sirve para los equipos con <b>EducaAndOS</b> (también la hay para Windows y macOS). Si no aparece en el repositorio de EducaAndOS, consulta con CAUCE: quizá tengas que actualizar la versión de EducaAndOS. Mientras tanto, usa el plan B.</p>
+      <p>Bambu Studio tiene versión para Linux, así que sirve para los equipos con <b>EducaAndOS</b> (también la hay para Windows y macOS). Si no aparece en el repositorio de EducaAndOS, consulta con CAUCE: quizá tengas que actualizar la versión de EducaAndOS. Mientras tanto, usa el plan B. <a href="#cauce" data-mail="educa">Preparar la solicitud a CAUCE</a></p>
     </div>
     <div>
       <h3>Plan B: tarjeta microSD</h3>
@@ -239,27 +250,32 @@ footer p{margin:6px 0;max-width:90ch}
 <section class="band" id="cauce">
   <div class="wrap gen">
     <div>
-      <h2>Correo para CAUCE, ya redactado</h2>
-      <p style="color:var(--mute)">Rellena los datos y copia el texto. Incluye la MAC.</p>
-      <label class="f" for="g-centro">Centro</label><input type="text" id="g-centro" placeholder="IES Ejemplo" autocomplete="organization">
-      <div class="grid2">
-        <div><label class="f" for="g-cod">Código de centro</label><input type="text" id="g-cod" inputmode="numeric" placeholder="41000000"></div>
-        <div><label class="f" for="g-sede">Sede</label><input type="text" id="g-sede" placeholder="Sede principal"></div>
-      </div>
-      <label class="f" for="g-mac">MAC de la impresora</label><input type="text" id="g-mac" class="mac" placeholder="AA:BB:CC:DD:EE:FF" autocapitalize="characters" spellcheck="false">
-      <label class="f" for="g-mot">¿Qué necesitáis?</label>
+      <h2>Solicitud a CAUCE, ya preparada</h2>
+      <p style="color:var(--mute)">Las incidencias se piden en el <b>canal web de CAUCE</b>, siempre en la <b>opción 1, Infraestructuras TIC</b> (no en la opción 2, CAU Séneca), con el mismo usuario y contraseña de Séneca. Elige qué te pasa y copia cada campo en el formulario.</p>
+      <label class="f" for="g-mot">¿Qué te pasa?</label>
       <select id="g-mot">
         <option value="nocloud">Conecta a Andared_IoT pero no a los servidores de Bambu Lab</option>
         <option value="nowifi">Dada de alta en Séneca, pero no conecta a Andared_IoT</option>
         <option value="nossid">La impresora no ve la red Andared_IoT</option>
         <option value="noiot">No aparece «Dispositivos IoT» en Séneca</option>
+        <option value="educa">Hay que actualizar EducaAndOS a la V2 para instalar Bambu Studio</option>
       </select>
-      <label class="f" for="g-firma">Firma</label><input type="text" id="g-firma" placeholder="Nombre y cargo en el centro">
+      <label class="f" for="g-mac">MAC de la impresora</label><input type="text" id="g-mac" class="mac" placeholder="AA:BB:CC:DD:EE:FF" autocapitalize="characters" spellcheck="false">
+      <label class="f" for="g-loc">Dónde está la impresora</label><input type="text" id="g-loc" placeholder="Taller de Tecnología, planta baja">
+      <div class="tip">Los apartados <b>Datos del solicitante</b> y <b>Datos del centro</b> ya vienen rellenos en CAUCE: solo revísalos y pulsa <b>Siguiente</b>.</div>
+      <p class="hint">¿Prefieres llamar? CAUCE atiende de lunes a viernes de 8:00 a 19:00 en el 300 300 (corporativo) o el 955 06 10 71, opción 1 (Infraestructuras TIC).</p>
     </div>
-    <div>
-      <label class="f" for="g-out">Texto del correo</label>
+    <div class="sds">
+      <p class="sds-step"><span>1</span><span>En CAUCE, entra en <b>Infraestructuras TIC</b> (opción 1), pulsa <b>Nueva SDS</b> y elige <b id="o-form">Conexión</b>.</span></p>
+      <p class="sds-step"><span>2</span><span>En <b>Datos de la SDS</b>, copia estos dos campos:</span></p>
+      <label class="f" for="o-res">Resumen</label>
+      <div class="row"><input type="text" id="o-res" readonly><button class="btn sm" type="button" data-copy="o-res">Copiar</button></div>
+      <label class="f" for="g-out">Descripción</label>
       <textarea id="g-out" readonly></textarea>
-      <button class="btn" id="copy" type="button">Copiar texto</button><span class="msg" id="copymsg" role="status"></span>
+      <div class="row"><button class="btn sm" type="button" data-copy="g-out">Copiar descripción</button><span class="msg" id="copymsg" role="status"></span></div>
+      <p class="sds-step"><span>3</span><span id="o-auxt">En <b>Datos auxiliares</b>, elige:</span></p>
+      <ul id="o-aux" class="aux"></ul>
+      <p class="sds-step"><span>4</span><span>Pulsa <b>Enviar solicitud</b>.</span></p>
     </div>
   </div>
 </section>
@@ -268,7 +284,7 @@ footer p{margin:6px 0;max-width:90ch}
   <div class="wrap cols">
     <div>
       <h2>Lo que necesita la impresora de la red</h2>
-      <p>Si la impresora está en Andared_IoT pero no llega a los servidores de Bambu Lab, lo más probable es que la red del centro bloquee alguno de estos puertos o dominios. Pásale esta información a CAUCE; ya va incluida en el correo.</p>
+      <p>Si la impresora está en Andared_IoT pero no llega a los servidores de Bambu Lab, lo más probable es que la red del centro bloquee alguno de estos puertos o dominios. Pásale esta información a CAUCE; ya va incluida en la solicitud preparada.</p>
       <p>Fíjate sobre todo en la <b>hora (NTP)</b>: si la impresora no puede ponerse en hora, tampoco puede abrir conexiones seguras con la nube.</p>
       <h3 style="margin-top:20px">Dominios</h3>
       <ul id="doms"></ul>
@@ -296,7 +312,7 @@ const macRe=/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/;
 const normMac=v=>{const h=v.toUpperCase().replace(/[^0-9A-F]/g,'').slice(0,12);return h.length===12?h.match(/../g).join(':'):v.toUpperCase().trim()};
 
 const steps=[
- {t:'Conecta la impresora a una red temporal y anota la MAC',who:'Con tu móvil, junto a la impresora',b:`<ul><li>La MAC solo aparece en la impresora cuando ya está conectada a una red. Por eso primero hay que conectarla a una red cualquiera.</li><li>Prepara una <b>red wifi temporal</b>: la zona wifi de un segundo móvil con datos (lo más fácil) o cualquier otra red wifi normal que no sea Andared_Corporativo.</li><li>En tu móvil, activa el <b>Bluetooth</b> (y la ubicación, en algunos Android), abre <b>Bambu Handy</b> con la <b>cuenta del centro</b> y toca <b>Dispositivos › Vincular impresora</b>.</li><li>Escanea el <b>código QR</b> que muestra la pantalla de la impresora y toca <b>Confirmar para vincular</b>. Si el <b>PIN</b> de la impresora coincide con el del móvil, toca <b>Emparejar</b> en el móvil y <b>OK</b> en la impresora.</li><li>Elige esa red temporal, escribe su contraseña, ponle un nombre a la impresora y toca <b>Confirmar</b>.</li><li>Ya conectada, entra en <b>Ajustes › WLAN</b> en la pantalla de la impresora y anota la <b>MAC</b>.</li></ul>
+ {t:'Conecta la impresora a una red temporal y anota la MAC',who:'Con tu móvil, junto a la impresora',b:`<ul><li>La MAC solo aparece en la impresora cuando ya está conectada a una red. Por eso primero hay que conectarla a una red cualquiera.</li><li>Activa en tu móvil la <b>zona wifi</b> (compartir datos): será la red temporal. También vale cualquier otra red wifi normal que no sea Andared_Corporativo.</li><li>Activa también el <b>Bluetooth</b> (y la ubicación, en algunos Android).</li><li>Escanea con la cámara del móvil el <b>código QR</b> que muestra la pantalla de la impresora. Te lleva a instalar <b>Bambu Handy</b>.</li><li>Instala la app y crea la <b>cuenta del centro</b> (o inicia sesión con ella si ya existe).</li><li>Sigue en la app la vinculación de la impresora. Si el <b>PIN</b> de la impresora coincide con el del móvil, toca <b>Emparejar</b> en el móvil y <b>OK</b> en la impresora.</li><li>Elige como red la zona wifi de tu móvil (o la red temporal), escribe su contraseña, ponle un nombre a la impresora y toca <b>Confirmar</b>.</li><li>Ya conectada, entra en <b>Ajustes › WLAN</b> en la pantalla de la impresora y anota la <b>MAC</b>.</li></ul>
   <label class="f" for="s-mac">Escríbela aquí para tenerla a mano</label><input type="text" id="s-mac" class="mac" placeholder="AA:BB:CC:DD:EE:FF" autocapitalize="characters" spellcheck="false"><div class="hint" id="s-machint">Seis pares de letras y números separados por dos puntos.</div>
   <div class="tip">Cuidado con confundir el 0 con la O y el 8 con la B: la MAC solo lleva números y letras de la A a la F.</div>`},
  {t:'Olvida la red temporal',who:'En la pantalla de la impresora',b:`<ul><li>En <b>Ajustes › WLAN</b>, elige <b>Olvidar red</b>.</li><li>La impresora sigue vinculada a la cuenta del centro; solo se desconecta de la red temporal.</li></ul>`},
@@ -323,8 +339,8 @@ paint();
 
 const tree=[
  {q:'Elijo Andared_IoT, pero se queda pensando o no conecta',h:'Reinicia y revisa el alta',s:['Apaga y enciende la impresora y vuelve a intentarlo. Suele bastar.','Comprueba que la impresora aparece en verde en Séneca (Utilidades › Gestión WIFI › Dispositivos IoT).','Compara carácter a carácter la MAC dada de alta con la de Ajustes › WLAN, y revisa que la sede es la correcta.','Si todo coincide y sigue sin conectar, avisa a CAUCE.'],m:'nowifi'},
- {q:'Conecta a Andared_IoT, pero falla la vinculación o dice «sin Internet»',h:'La red del centro probablemente bloquea algún puerto',s:['Comprueba en Ajustes › WLAN que Modo solo LAN está en OFF.','Apaga y enciende la impresora y vuelve a probar.','Mira si la hora de la impresora es correcta. Si no se pone en hora (NTP, puerto 123), no puede conectar con la nube.','Contacta con CAUCE para que revise las restricciones de la red. El correo ya redactado incluye puertos y dominios.'],m:'nocloud'},
- {q:'No encuentro la MAC en la impresora',h:'Solo aparece con la impresora conectada a una red',s:['Conecta antes la impresora a una red temporal: la zona wifi de un segundo móvil o cualquier wifi que no sea Andared_Corporativo (paso 1).','Después mira en Ajustes › WLAN: ahí aparece la MAC.','Cuando la tengas, olvida esa red (paso 2).']},
+ {q:'Conecta a Andared_IoT, pero falla la vinculación o dice «sin Internet»',h:'La red del centro probablemente bloquea algún puerto',s:['Comprueba en Ajustes › WLAN que Modo solo LAN está en OFF.','Apaga y enciende la impresora y vuelve a probar.','Mira si la hora de la impresora es correcta. Si no se pone en hora (NTP, puerto 123), no puede conectar con la nube.','Contacta con CAUCE para que revise las restricciones de la red. La solicitud preparada incluye puertos y dominios.'],m:'nocloud'},
+ {q:'No encuentro la MAC en la impresora',h:'Solo aparece con la impresora conectada a una red',s:['Conecta antes la impresora a una red temporal: la zona wifi de tu propio móvil o cualquier wifi que no sea Andared_Corporativo (paso 1).','Después mira en Ajustes › WLAN: ahí aparece la MAC.','Cuando la tengas, olvida esa red (paso 2).']},
  {q:'La red Andared_IoT no aparece en la lista',h:'Revisa la cobertura',s:['Acércate a un punto de acceso del centro y vuelve a buscar.','Si sigue sin aparecer, avisa a CAUCE.'],m:'nossid'},
  {q:'No encuentro «Dispositivos IoT» en Séneca',h:'Comprueba el perfil',s:['Entra en Séneca con perfil de dirección o de coordinación de programa educativo, no con el de profesorado.','Ruta: Utilidades › Gestión WIFI › Dispositivos IoT › Crear nueva.','Si con esos perfiles no aparece, CAUCE te indicará cómo dar de alta el dispositivo.'],m:'noiot'},
  {q:'Bambu Handy no encuentra la impresora',h:'Problema de emparejamiento por Bluetooth',s:['Concede a la app los permisos de Bluetooth y, en algunos Android, también el de ubicación.','Desconecta otros dispositivos Bluetooth del móvil y olvida «BBLPrinter» en los ajustes de Bluetooth si ya aparecía.','Apaga la impresora 20 segundos, enciéndela y vuelve a empezar. Si sigue igual, prueba con otro móvil.']},
@@ -338,7 +354,7 @@ opts.innerHTML=tree.map((t,i)=>`<button type="button" class="opt" data-q="${i}" 
 const show=()=>{
   opts.querySelectorAll('.opt').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
   const t=tree[cur];
-  ans.innerHTML=`<h3>${t.h}</h3><ol>${t.s.map(x=>`<li>${x}</li>`).join('')}</ol>${t.m?`<button type="button" class="btn" id="tomail" data-m="${t.m}">Preparar el correo a CAUCE</button>`:''}`;
+  ans.innerHTML=`<h3>${t.h}</h3><ol>${t.s.map(x=>`<li>${x}</li>`).join('')}</ol>${t.m?`<button type="button" class="btn" id="tomail" data-m="${t.m}">Preparar la solicitud a CAUCE</button>`:''}`;
 };
 opts.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;cur=+b.dataset.q;S.set('q',cur);show()});
 ans.addEventListener('click',e=>{const b=e.target.closest('#tomail');if(!b)return;mot.value=b.dataset.m;gen();save();document.getElementById('cauce').scrollIntoView()});
@@ -350,27 +366,32 @@ document.getElementById('ports').innerHTML=ports.map(p=>`<tr><td>${p[0]}</td><td
 document.getElementById('doms').innerHTML=doms.map(d=>`<li>${d[0]}: <code>${d[1]}</code></li>`).join('');
 
 const $=id=>document.getElementById(id);
-const fields=['g-centro','g-cod','g-sede','g-mac','g-mot','g-firma'];
+const fields=['g-mac','g-mot','g-loc'];
 const mot=$('g-mot'),out=$('g-out'),smac=$('s-mac'),gmac=$('g-mac'),hint=$('s-machint');
 const saved=S.get('form',{});
 fields.forEach(f=>{if(saved[f])$(f).value=saved[f]});
 if(!mot.value)mot.value='nocloud';
 smac.value=gmac.value;
 const save=()=>{const o={};fields.forEach(f=>o[f]=$(f).value);S.set('form',o)};
-const txt={
- nocloud:'La impresora ya está registrada en Séneca y conectada a Andared_IoT, pero no consigue comunicarse con los servidores de Bambu Lab (falla la vinculación o indica que no tiene acceso a Internet). ¿Podéis comprobar si existe alguna restricción de red que lo impida?',
- nowifi:'Hemos dado de alta la MAC en Séneca (Utilidades > Gestión WIFI > Dispositivos IoT) y aparece en verde en el listado, pero la impresora no consigue conectarse a Andared_IoT, incluso después de reiniciarla. ¿Podéis revisarlo?',
- nossid:'La impresora no detecta la red Andared_IoT en la ubicación donde está instalada. ¿Podéis revisarlo?',
- noiot:'Con el perfil de dirección o de coordinación de programa educativo no tenemos disponible la opción Utilidades > Gestión WIFI > Dispositivos IoT en Séneca. ¿Podéis indicarnos el procedimiento para dar de alta el dispositivo?'
+const conAux=[['Zona afectada','Un aula (o «Una zona», según dónde esté la impresora)'],['¿Tiene telefonía fija?','La respuesta de tu centro'],['¿Los elementos de red están encendidos?','SI'],['Tipo conexión','Red wifi']];
+const sds={
+ nocloud:{f:'Conexión',r:'Impresora 3D en Andared_IoT sin acceso a los servidores de Bambu Lab',d:'La impresora está dada de alta en Séneca (aparece en verde en Dispositivos IoT) y conectada a Andared_IoT, pero no consigue comunicarse con los servidores de Bambu Lab: falla la vinculación o indica que no tiene acceso a Internet. Ya hemos reiniciado la impresora y comprobado que el modo solo LAN está desactivado. ¿Podéis revisar si alguna restricción de la red lo impide?',net:1,a:conAux},
+ nowifi:{f:'Conexión',r:'Impresora 3D dada de alta en Dispositivos IoT no conecta a Andared_IoT',d:'Hemos dado de alta la MAC en Séneca (Utilidades > Gestión WIFI > Dispositivos IoT) y aparece en verde en el listado, pero la impresora no consigue conectarse a Andared_IoT, incluso después de reiniciarla. ¿Podéis revisarlo?',net:1,a:conAux},
+ nossid:{f:'Conexión',r:'La impresora 3D no detecta la red Andared_IoT',d:'La impresora no detecta la red Andared_IoT en la ubicación donde está instalada, aunque la MAC está dada de alta en Séneca. ¿Podéis revisar la cobertura de Andared_IoT en esa zona?',a:conAux},
+ noiot:{f:'OTRAS INCIDENCIAS',r:'No aparece Dispositivos IoT en Séneca para dar de alta una impresora 3D',d:'Con el perfil de dirección o de coordinación de programa educativo no tenemos disponible la opción Utilidades > Gestión WIFI > Dispositivos IoT en Séneca. ¿Podéis indicarnos el procedimiento para dar de alta el dispositivo?',tipo:'Consulta'},
+ educa:{f:'OTRAS INCIDENCIAS',r:'Actualizar EducaAndOS a la V2 para instalar Bambu Studio',d:'Necesitamos instalar Bambu Studio en los ordenadores del centro para enviar trabajos a la impresora 3D. Bambu Studio no aparece en el repositorio de software con la versión actual de EducaAndOS. ¿Podéis indicarnos cómo actualizar estos equipos a EducaAndOS V2?\n\nEquipos afectados: (aula y número de equipos)',noprinter:1,tipo:'Consulta'}
 };
 const gen=()=>{
   const v=f=>$(f).value.trim();
-  const m=mot.value,mac=normMac(v('g-mac'))||'(pendiente)';
-  const centro=v('g-centro')||'(nombre del centro)';
-  let t=`Asunto: Impresora 3D Bambu Lab P1S en Andared_IoT – ${centro}\n\nHola:\n\nDesde ${centro}${v('g-cod')?' (código '+v('g-cod')+')':''}${v('g-sede')?', sede '+v('g-sede'):''}, estamos conectando a la red Andared_IoT una impresora 3D Bambu Lab P1S recibida con la dotación del Programa Código Escuela 4.0.\n\nDirección MAC de la impresora: ${mac}\n\n${txt[m]}\n`;
-  if(m==='nocloud'||m==='nowifi'){t+=`\nPara funcionar en modo nube, la impresora necesita comunicarse con los servidores de Bambu Lab por estos puertos:\n${ports.map(p=>'- '+p[0]+': '+p[2]+' '+p[1]).join('\n')}\n\nDominios:\n${doms.map(d=>'- '+d[0]+': '+d[1]).join('\n')}\n\nDocumentación oficial de Bambu Lab:\nhttps://wiki.bambulab.com/en/general/printer-network-ports\n`}
-  t+=`\nMuchas gracias.\n\n${v('g-firma')||'(nombre y cargo)'}`;
+  const m=sds[mot.value]||sds.nocloud,mac=normMac(v('g-mac'))||'(pendiente)',loc=v('g-loc');
+  $('o-form').textContent=m.f;
+  $('o-res').value=m.r;
+  let t=m.noprinter?'Contexto: impresora 3D Bambu Lab P1S recibida con la dotación del Programa Código Escuela 4.0.\n\n':`Impresora 3D Bambu Lab P1S de la dotación del Programa Código Escuela 4.0.\nMAC: ${mac}\n${loc?'Ubicación: '+loc+'\n':''}\n`;
+  t+=m.d;
+  if(m.net){t+=`\n\nEn modo nube la impresora necesita estos puertos:\n${ports.map(p=>'- '+p[0]+': '+p[2]+' '+p[1]).join('\n')}\n\nDominios:\n${doms.map(d=>'- '+d[0]+': '+d[1]).join('\n')}\n\nDocumentación de Bambu Lab: https://wiki.bambulab.com/en/general/printer-network-ports`}
   out.value=t;
+  if(m.tipo){$('o-auxt').innerHTML='En <b>Datos de la SDS</b>, en el campo <b>Tipo</b>, elige:';$('o-aux').innerHTML=`<li><b>${m.tipo}</b></li>`}
+  else{$('o-auxt').innerHTML='En <b>Datos auxiliares</b>, elige:';$('o-aux').innerHTML=m.a.map(x=>`<li>${x[0]}: <b>${x[1]}</b></li>`).join('')}
 };
 const checkMac=v=>{if(!v){hint.className='hint';hint.textContent='Seis pares de letras y números separados por dos puntos.';return}const n=normMac(v);if(macRe.test(n)){hint.className='hint good';hint.textContent='Formato correcto: '+n}else{hint.className='hint bad';hint.textContent='Revisa el formato: deben ser 12 caracteres (0-9, A-F).'}};
 smac.addEventListener('input',()=>{gmac.value=smac.value;checkMac(smac.value);gen();save()});
@@ -380,10 +401,12 @@ fields.forEach(f=>$(f).addEventListener('input',()=>{gen();save()}));
 mot.addEventListener('change',()=>{gen();save()});
 checkMac(smac.value);gen();
 
-$('copy').addEventListener('click',async()=>{
-  const msg=$('copymsg');
-  try{await navigator.clipboard.writeText(out.value);msg.textContent='Copiado'}
-  catch(e){out.focus();out.select();msg.textContent='Selecciónalo y cópialo a mano'}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-mail]');if(!a)return;mot.value=a.dataset.mail;gen();save()});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  const el=$(b.dataset.copy),msg=$('copymsg');
+  try{await navigator.clipboard.writeText(el.value);msg.textContent='Copiado'}
+  catch(err){el.focus();el.select();msg.textContent='Selecciónalo y cópialo a mano'}
   setTimeout(()=>msg.textContent='',3000);
 });
 }
