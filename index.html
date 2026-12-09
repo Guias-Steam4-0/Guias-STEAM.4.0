@@ -127,6 +127,12 @@ footer{background:var(--g);color:var(--hero-ink);font-size:14px}
 footer p{margin:6px 0;max-width:90ch}
 @media(max-width:820px){.gen,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}.num{width:44px;height:44px;font-size:20px}.grid2{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}textarea{min-height:380px}}
+.upd{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:10px}
+.upd summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style-position:inside}
+.upd[open] summary{border-bottom:1px solid var(--line)}
+.upd ol{margin:10px 0 12px;padding-left:34px}.upd li{margin:4px 0}
+.upd p{margin:10px 14px 0;font-size:15px;color:var(--mute)}
+.upd code{font-family:var(--f-mono);font-size:13px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -242,7 +248,25 @@ footer p{margin:6px 0;max-width:90ch}
         <li>Inicia sesión con la <b>cuenta del centro</b>, la misma con la que vinculaste la impresora. También puedes enviar trabajos desde <b>Bambu Handy</b> en el móvil.</li>
         <li>Lamina el modelo y pulsa <b>Imprimir</b>: el trabajo viaja por los servidores de Bambu Lab hasta la impresora.</li>
       </ol>
-      <p>Bambu Studio tiene versión para Linux, así que sirve para los equipos con <b>EducaAndOS</b> (también la hay para Windows y macOS). Si no aparece en el repositorio de EducaAndOS, consulta con CAUCE: quizá tengas que actualizar la versión de EducaAndOS. Mientras tanto, usa el plan B. <a href="#cauce" data-mail="educa">Preparar la solicitud a CAUCE</a></p>
+      <h3>Bambu Studio en EducaAndOS</h3>
+      <p>Bambu Studio está disponible en el Centro de Software de <b>EducaAndOS V2</b>, pero no en la V1. También hay versión para Windows y macOS.</p>
+      <p>¿El ordenador tiene aún la V1? Al encenderlo, EducaAndOS suele avisar de que hay una versión nueva. Según el <a href="https://www.juntadeandalucia.es/educacion/cga/portal/wp-content/uploads/2026/10/INFO-Manual_de_instalacion_de_EducaAndOS-_V2_v01r01.pdf" target="_blank" rel="noopener"><b>Manual de instalación de EducaAndOS V2</b></a> (SAR, octubre de 2026), se puede actualizar de dos maneras.</p>
+      <div class="tip"><b>Se borra todo el contenido del ordenador.</b> Guarda antes los archivos que quieras conservar. El equipo necesita al menos 4 GB de RAM.</div>
+      <details class="upd"><summary>Por cable de red (la más sencilla en el centro)</summary><ol>
+        <li>Conecta el ordenador a la red del centro <b>con cable</b> (por wifi no funciona).</li>
+        <li>Enciéndelo pulsando repetidamente la tecla del menú de arranque (<b>F11</b>, <b>F12</b>, <b>Esc</b> o <b>Supr</b>, según el equipo).</li>
+        <li>Elige la opción de red con <b>IPv4</b> (por ejemplo, «Network IPv4» o «UEFI IPv4») y pulsa Intro.</li>
+        <li>Cuando aparezca la pantalla de arranque, escribe <b>menu</b> y pulsa Intro.</li>
+        <li>En el menú azul, elige <b>EducaAndOSv2</b> y pulsa Intro. No hay que hacer nada más: al terminar, el equipo se apaga solo y al encenderlo ya está listo.</li>
+      </ol></details>
+      <details class="upd"><summary>Con un pendrive</summary><ol>
+        <li>Necesitas un pendrive de al menos <b>4 GB</b> (se borra) y otro ordenador con Windows o con EducaAndOS V2. Desde la V1 no se puede preparar.</li>
+        <li>Descarga la imagen: <code>https://guadalinex-edu.cica.es/centros/EducaAndosV2-offline.iso</code>. Si el navegador muestra un aviso de seguridad, entra en Avanzado › Acceder.</li>
+        <li>Prepara el pendrive. En Windows, con <b>Rufus</b> (versión portable): elige la imagen y pulsa <b>Empezar</b> hasta que ponga «Preparado». En EducaAndOS V2, con <b>Creador de disco</b>: elige la imagen y el pendrive y pulsa <b>Crear disco de inicio</b>.</li>
+        <li>Con el ordenador que vas a actualizar apagado, mete el pendrive y enciéndelo pulsando la tecla del menú de arranque. Elige el pendrive.</li>
+        <li>Elige la opción de <b>instalar</b>. Al terminar se reinicia: elige <b>EducaAndOS V2</b> y quita el pendrive.</li>
+      </ol></details>
+      <p class="note">El primer inicio de sesión tarda más de lo normal. Después, instala Bambu Studio desde el <b>Centro de Software</b>. Si tienes dudas, <a href="#cauce" data-mail="educa">prepara la solicitud a CAUCE</a>. Mientras tanto, usa el plan B.</p>
     </div>
     <div>
       <h3>Plan B: tarjeta microSD</h3>
