@@ -248,9 +248,9 @@ footer p{margin:6px 0;max-width:90ch}
         <li>Inicia sesión con la <b>cuenta del centro</b>, la misma con la que vinculaste la impresora. También puedes enviar trabajos desde <b>Bambu Handy</b> en el móvil.</li>
         <li>Lamina el modelo y pulsa <b>Imprimir</b>: el trabajo viaja por los servidores de Bambu Lab hasta la impresora.</li>
       </ol>
-      <h3>Bambu Studio en EducaAndOS</h3>
+      <h3 id="educaandos">Bambu Studio en EducaAndOS</h3>
       <p>Bambu Studio está disponible en el Centro de Software de <b>EducaAndOS V2</b>, pero no en la V1. También hay versión para Windows y macOS.</p>
-      <p>¿El ordenador tiene aún la V1? Al encenderlo, EducaAndOS suele avisar de que hay una versión nueva. Según el <a href="https://www.juntadeandalucia.es/educacion/cga/portal/wp-content/uploads/2026/10/INFO-Manual_de_instalacion_de_EducaAndOS-_V2_v01r01.pdf" target="_blank" rel="noopener"><b>Manual de instalación de EducaAndOS V2</b></a> (SAR, octubre de 2026), se puede actualizar de dos maneras.</p>
+      <p>¿El ordenador tiene aún la V1? Al encenderlo, EducaAndOS suele avisar de que hay una versión nueva. Según el <a href="https://www.juntadeandalucia.es/educacion/eaprendizaje/wp-content/uploads/2026/12/Manual_de_instalacion_EducaAndOS_V2.pdf" target="_blank" rel="noopener"><b>Manual de instalación de EducaAndOS V2</b></a> (SAR, octubre de 2026), se puede actualizar de dos maneras.</p>
       <div class="tip"><b>Se borra todo el contenido del ordenador.</b> Guarda antes los archivos que quieras conservar. El equipo necesita al menos 4 GB de RAM.</div>
       <details class="upd"><summary>Por cable de red (la más sencilla en el centro)</summary><ol>
         <li>Conecta el ordenador a la red del centro <b>con cable</b> (por wifi no funciona).</li>
@@ -376,6 +376,7 @@ const steps=[
    ['p','En <b>Ajustes › WLAN</b>, comprueba que <b>Modo solo LAN</b> está en <b>OFF</b>. Si está en ON, la impresora no usa la nube y no podrás enviarle trabajos.']])}<p class="note">Al olvidar la red, la impresora sigue vinculada a la cuenta del centro; solo se desconecta de la red temporal.</p>
    <div class="tip">Si se queda pensando y no termina de conectar, <b>apaga y enciende la impresora</b>. Normalmente basta con eso.</div>`},
  {t:'Envía una impresión de prueba',who:'',b:`${A([
+  ['c','Si el ordenador no tiene <b>Bambu Studio</b>, instálalo: en EducaAndOS V2, desde el <b>Centro de Software</b>; en Windows o macOS, desde la web de Bambu Lab. <a href="#educaandos">¿Tu equipo tiene EducaAndOS V1?</a>'],
   ['c','Abre <b>Bambu Studio</b> con la <b>misma cuenta</b> que tiene la impresora y envía una pieza pequeña (un llavero o un cubo de calibración).'],
   ['m','También puedes enviarla desde <b>Bambu Handy</b>, con esa misma cuenta.']])}<p class="note">El trabajo llega por la nube de Bambu Lab, aunque el ordenador o el móvil estén en otra red. Si funciona, ya podéis compartir esta guía y la cuenta con el profesorado.</p>
   <div class="tip">Plan B: guarda el archivo en una <b>microSD</b> y métela en la impresora. <a href="#imprimir">Más detalles</a></div>`}
